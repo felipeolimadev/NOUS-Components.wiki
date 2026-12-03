@@ -21,6 +21,7 @@ Este wiki cataloga cada componente público da biblioteca e explica como usá-lo
 | `NousOptionSurface` | [NousOptionSurface](NousOptionSurface.md) | Superfície de opção selecionável (padrão e compacta). |
 | `NousCard` | [NousCard](NousCard.md) | Card de largura máxima com cantos arredondados. |
 | `NousPrimaryButton` | [NousPrimaryButton](NousPrimaryButton.md) | Botão primário da primitiva Material 3 `Button`. |
+| `NousToolbarActionGroup` | [NousToolbarActionGroup](NousToolbarActionGroup.md) | Grupo de ações em cápsula horizontal de vidro com superfície óptica compartilhada (Material 3 + Glimismo opcional). |
 
 ## Como consumir
 
