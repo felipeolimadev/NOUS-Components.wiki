@@ -1,8 +1,8 @@
 # NousToolbarActionGroup
 
-Agrupa ações independentes numa superfície Material 3 compartilhada. A API atual declara um motor óptico, mas não o utiliza: não há renderização Glasmio no componente deste commit.
+Groups independent actions on a shared Material 3 surface. The current API declares an optical engine but does not use it: this commit does not render the component with Glasmio.
 
-## Assinatura pública real
+## Actual public signature
 
 ```kotlin
 @Composable
@@ -31,11 +31,11 @@ val LocalNousToolbarOpticalEngine = staticCompositionLocalOf<NousToolbarOpticalE
 }
 ```
 
-Namespace: `com.felipeserver.nous.designsystem`. O slot recebe modificador e habilitação efetiva (`enabled` do grupo E da ação), sem `RowScope`.
+Namespace: `com.felipeserver.nous.designsystem`. The content slot receives a modifier and the effective enabled state (group `enabled` AND action `enabled`), without a `RowScope`.
 
-## Exemplo compatível com a API atual
+## Example compatible with the current API
 
-Este exemplo deliberadamente usa uma ação e largura controlada. A versão atual não distribui corretamente largura entre várias ações; uma lista maior é aceita pela API, mas requer correção e validação visual antes de uso em produção.
+This example deliberately uses one action and a constrained width. The current implementation does not correctly distribute width among multiple actions; a larger list is accepted by the API, but needs a code fix and visual verification before production use.
 
 ```kotlin
 import androidx.compose.foundation.layout.size
@@ -54,10 +54,10 @@ fun ToolbarExample(onOpen: () -> Unit) {
             actions = listOf(
                 NousToolbarAction(
                     onClick = onOpen,
-                    // O texto do slot fornece o rótulo.
+                    // The slot's text supplies the label.
                     content = { actionModifier, actionEnabled ->
                         Text(
-                            text = if (actionEnabled) "Abrir" else "Indisponível",
+                            text = if (actionEnabled) "Open" else "Unavailable",
                             modifier = actionModifier,
                             color = if (actionEnabled) NousColors.Ink else NousColors.Secondary,
                         )
@@ -69,33 +69,33 @@ fun ToolbarExample(onOpen: () -> Unit) {
 }
 ```
 
-Para ícone sem texto, forneça `contentDescription` na ação e evite duplicar a descrição no ícone. Não adicione outro `clickable` ao slot: o callback já é encaminhado pelo componente.
+For an icon without text, supply the action's `contentDescription` and avoid repeating that description on the icon. Do not add another `clickable` to the slot: the component already forwards the callback.
 
-## Especificações: implementado e pretendido
+## Specifications: implemented versus intended
 
-- Implementado: `Surface` com cantos de 22 dp e `NousColors.Surface`, claro `#FBF9F4`, escuro `#292D26`.
-- Implementado: destaque `OliveSoft` (claro `#E4E8DB`, escuro `#3B4634`) para índice igual a `selectedIndex`; demais ações usam fundo transparente sobre a superfície opaca. O default `-1` não seleciona; índice fora da lista também não seleciona.
-- Implementado: bloqueio de clique por ação via `enabled && action.enabled` e repasse desse valor ao conteúdo.
-- Pretendido no KDoc, **não garantido pelo código**: cápsula de 44 dp, alvo de 48 × 48 dp por ação, ícones de 20–22 dp, fatias de largura igual e redução de opacidade quando desabilitado.
-- `Row` e cada ação usam `fillMaxSize` com wrappers; não há `weight`, tamanho mínimo por ação ou altura fixa. Não interprete as dimensões do exemplo como padrão da biblioteca.
-- Não existe tratamento especial de lista vazia: a superfície externa ainda pode ser clicável. Evite emitir o grupo sem ações.
-- `LocalReduceTransparency` não é consultado. O fallback atual é opaco e permanece igual com essa preferência.
-- A ordem é a lista no `Row`; a direção de layout depende do Compose. A variável `layoutDirection` é lida mas não usada em lógica própria. RTL, fonte ampliada e 1–4 ações ainda exigem validação no consumidor.
+- Implemented: a `Surface` with 22 dp corners and `NousColors.Surface`, light `#FBF9F4`, dark `#292D26`.
+- Implemented: an `OliveSoft` highlight (light `#E4E8DB`, dark `#3B4634`) for the action whose index equals `selectedIndex`. Other actions have a transparent background over the opaque surface. The default `-1` selects nothing; an out-of-range index also selects nothing.
+- Implemented: action clicks are gated by `enabled && action.enabled`, and this value is passed to the content slot.
+- Intended in KDoc, **not guaranteed by the implementation**: a 44 dp capsule, a 48 × 48 dp touch target per action, 20–22 dp icons, equal-width action segments, and reduced opacity when disabled.
+- The `Row` and each action use `fillMaxSize` with wrapping modifiers; there is no `weight`, per-action minimum size, or fixed height. The example's dimensions are not library defaults.
+- Empty lists have no special handling: the outer surface can remain clickable. Avoid emitting a group with no actions.
+- `LocalReduceTransparency` is not read. The current fallback is opaque and remains unchanged by that preference.
+- List order determines placement in the `Row`; layout direction comes from Compose. The `layoutDirection` variable is read but is not used in custom logic. RTL, enlarged text, and groups of 1–4 actions still need verification in the consuming application.
 
-## Acessibilidade e limitações conhecidas
+## Accessibility and known limitations
 
-Cada ação usa `clickable` e descrição semântica (string vazia quando ausente). O grupo externo também registra um clique sem efeito e um rótulo padrão; isso pode criar um alvo acessível redundante. A seleção é apenas visual, sem propriedade semântica `selected`; não prometa anúncio de seleção. A aparência desabilitada depende do slot, pois o wrapper não reduz alpha.
+Each action uses `clickable` and a semantic description (an empty string when absent). The outer group also registers a no-op click with a default label, which may create a redundant accessible target. Selection is visual only: there is no `selected` semantic property, so selection announcements are not guaranteed. Disabled appearance depends on the content slot because the wrapper does not reduce alpha.
 
-O consumidor deve fornecer nomes distintos, acomodar fonte ampliada e verificar TalkBack, foco, alvos reais de toque e contraste em ambos os temas. O tamanho externo de 48 dp não assegura 48 dp para cada item numa lista. Estes problemas requerem alteração de código em outra rodada, não foram corrigidos pela documentação.
+Consumers should provide distinct names, accommodate enlarged text, and check TalkBack, focus, actual touch targets, and contrast in both themes. A 48 dp outer size does not guarantee 48 dp per list item. These issues require a separate code change and were not fixed by this documentation update.
 
-## Fallback e integração Glasmio
+## Fallback and Glasmio integration
 
-`NousToolbarOpticalEngine.Fallback` é a única implementação declarada. `LocalNousToolbarOpticalEngine` existe e pode fornecer esse objeto, mas `opticalEngine` é ignorado pelo corpo da função. A interface é `sealed`: o aplicativo consumidor não pode implementar um subtipo fora do módulo/pacote permitido pelo Kotlin. Portanto, não existe atualmente uma receita pública funcional para injetar Glasmio.
+`NousToolbarOpticalEngine.Fallback` is the only declared implementation. `LocalNousToolbarOpticalEngine` exists and can supply this object, but the function body ignores `opticalEngine`. The interface is `sealed`: a consuming application cannot implement a subtype outside the module/package permitted by Kotlin. There is currently no working public integration recipe for injecting Glasmio.
 
-O Gradle declara `implementation("io.github.neoruaa.glasmio:glasmio-core:0.1.4")`, mas não há chamadas Glasmio neste componente. Backdrop sampling, refração, difusão e highlights ópticos são intenção documentada, não comportamento disponível. Integrar exige implementar o motor dentro da biblioteca e conectá-lo à renderização, com fallback e acessibilidade validados; isso está fora desta rodada de wiki.
+Gradle declares `implementation("io.github.neoruaa.glasmio:glasmio-core:0.1.4")`, but this component does not call Glasmio. Backdrop sampling, refraction, diffusion, and optical highlights are documented intentions, not available behavior. Integration requires implementing the engine inside the library and connecting it to rendering, with verified fallback and accessibility behavior; this is outside the scope of this wiki update.
 
-## Fonte e validação
+## Source and verification
 
-[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousToolbarActionGroup.kt). `main`: `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`.
+[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousToolbarActionGroup.kt). `main`: `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`.
 
-Exemplo conferido estaticamente contra a assinatura; build e preview não executados nesta rodada documental. [Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas).
+The example was checked statically against the signature; no build or preview was run during this documentation update. [Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses).

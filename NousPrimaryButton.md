@@ -1,8 +1,8 @@
 # NousPrimaryButton
 
-Botão Material 3 com a cor primária NOUS.
+A Material 3 button using the NOUS primary color.
 
-## Assinatura pública
+## Public signature
 
 ```kotlin
 @Composable
@@ -14,9 +14,9 @@ fun NousPrimaryButton(
 )
 ```
 
-`RowScope` pertence a `androidx.compose.foundation.layout`.
+`RowScope` belongs to `androidx.compose.foundation.layout`.
 
-## Exemplo
+## Example
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -27,30 +27,30 @@ import com.felipeserver.nous.designsystem.*
 fun PrimaryButtonExample(onConfirm: () -> Unit) {
     NousTheme {
         NousPrimaryButton(onClick = onConfirm, enabled = true) {
-            Text("Confirmar")
+            Text("Confirm")
         }
     }
 }
 ```
 
-## Especificações e estados
+## Specifications and states
 
-- Container habilitado: `NousColors.Olive` (claro `#58664C`, escuro `#B8C99F`).
-- Conteúdo: `MaterialTheme.colorScheme.onPrimary`; sob `NousTheme`, claro `#FBF9F4`, escuro `#252922`.
-- Forma, padding, elevação e cores desabilitadas seguem os defaults de `Button` / `ButtonDefaults` da versão Material 3 resolvida; não são valores fixados por este wrapper.
-- `enabled = false` impede o callback via Material 3. O consumidor mantém estado e lógica.
-- Sem seleção própria ou loading embutido; o slot `RowScope` aceita texto, ícone ou indicador.
-- Opaco; não consulta redução de transparência.
+- Enabled container: `NousColors.Olive`, light `#58664C`, dark `#B8C99F`.
+- Content: `MaterialTheme.colorScheme.onPrimary`; under `NousTheme`, light `#FBF9F4`, dark `#252922`.
+- Shape, padding, elevation, and disabled colors follow `Button` / `ButtonDefaults` in the resolved Material 3 version; this wrapper does not fix those values.
+- `enabled = false` prevents the callback through Material 3. Consumers own state and logic.
+- No built-in selection or loading state; the `RowScope` slot accepts text, icons, or an indicator.
+- Opaque; it does not read the reduced-transparency preference.
 
-## Acessibilidade
+## Accessibility
 
-O botão herda papel e semântica de habilitação do Material 3. Use texto de ação específico, evite descrição duplicada em ícones decorativos e confira alvos de toque após modificadores do consumidor. Teste habilitado/desabilitado, fonte ampliada e ambos os temas; não fixe altura que corte o rótulo.
+The button inherits its role and enabled semantics from Material 3. Use a specific action label, avoid duplicate descriptions on decorative icons, and check touch targets after consumer modifiers are applied. Test enabled/disabled states, enlarged text, and both themes; avoid a fixed height that clips the label.
 
-[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/CaptureUiComponents.kt)
+[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/CaptureUiComponents.kt)
 
 
-## Fonte e validação
+## Source and verification
 
-Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
 
-[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)
+[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)

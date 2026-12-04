@@ -1,8 +1,8 @@
 # NousOptionSurface
 
-Superfície clicável de opção com estado de seleção controlado pelo consumidor.
+A clickable option surface whose selection state is controlled by the consumer.
 
-## Assinatura pública
+## Public signature
 
 ```kotlin
 @Composable
@@ -15,7 +15,7 @@ fun NousOptionSurface(
 )
 ```
 
-## Exemplo
+## Example
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -34,29 +34,29 @@ fun OptionExample() {
             selected = selected,
             onClick = { selected = !selected },
         ) {
-            Text("Opção demonstrativa", Modifier.padding(16.dp))
+            Text("Sample option", Modifier.padding(16.dp))
         }
     }
 }
 ```
 
-## Especificações e estados
+## Specifications and states
 
-- Cantos 12 dp; `compact = true` usa 10 dp.
-- Repouso: `Canvas` (claro `#F4F1E9`, escuro `#20231E`) e borda `Border` (claro `#DFDDD4`, escuro `#484D43`) de 1 dp.
-- Selecionado: `OliveSoft` (claro `#E4E8DB`, escuro `#3B4634`) e borda `Olive` (claro `#58664C`, escuro `#B8C99F`). A borda tem 1,25 dp no padrão e 1 dp no compacto.
-- Sem padding interno próprio; sem parâmetro `enabled`. O slot não possui escopo de layout.
-- Opaco; não consulta `LocalReduceTransparency`.
+- Corner radius: 12 dp; `compact = true` uses 10 dp.
+- Unselected: `Canvas` background (light `#F4F1E9`, dark `#20231E`) and a 1 dp `Border` (light `#DFDDD4`, dark `#484D43`).
+- Selected: `OliveSoft` background (light `#E4E8DB`, dark `#3B4634`) and an `Olive` border (light `#58664C`, dark `#B8C99F`). Border width is 1.25 dp in the standard variant and 1 dp in the compact variant.
+- No built-in internal padding or `enabled` parameter. The content slot has no layout scope.
+- Opaque; it does not read `LocalReduceTransparency`.
 
-## Acessibilidade
+## Accessibility
 
-Define explicitamente a propriedade semântica `selected`; clique vem da `Surface` Material 3. Forneça um rótulo textual claro e confira o anúncio de seleção com TalkBack. O compacto altera os cantos, não deve justificar reduzir o alvo de toque. Valide fonte ampliada, seleção/repouso e ambos os temas no layout consumidor.
+The component explicitly sets the `selected` semantic property; clicking is provided by Material 3 `Surface`. Supply a clear text label and check selection announcements with TalkBack. Compact mode changes the corners and should not justify a smaller touch target. Test enlarged text, both selection states, and both themes in the consuming layout.
 
-[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
+[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
 
 
-## Fonte e validação
+## Source and verification
 
-Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
 
-[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)
+[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)

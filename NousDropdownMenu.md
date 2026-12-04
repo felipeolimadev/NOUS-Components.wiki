@@ -1,8 +1,8 @@
 # NousDropdownMenu
 
-Menu Material 3 com acabamento NOUS e redução de transparência optativa.
+A Material 3 menu with NOUS styling and optional reduced transparency.
 
-## Assinatura pública
+## Public signature
 
 ```kotlin
 @Composable
@@ -13,9 +13,9 @@ fun NousDropdownMenu(
 )
 ```
 
-`ColumnScope` pertence a `androidx.compose.foundation.layout`.
+`ColumnScope` belongs to `androidx.compose.foundation.layout`.
 
-## Exemplo
+## Example
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -32,13 +32,13 @@ fun MenuExample() {
     NousTheme {
         CompositionLocalProvider(LocalReduceTransparency provides true) {
             Box {
-                TextButton(onClick = { expanded = true }) { Text("Opções") }
+                TextButton(onClick = { expanded = true }) { Text("Options") }
                 NousDropdownMenu(
                     expanded = expanded,
                     onDismissRequest = { expanded = false },
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Ação demonstrativa") },
+                        text = { Text("Sample action") },
                         onClick = { expanded = false },
                     )
                 }
@@ -48,23 +48,23 @@ fun MenuExample() {
 }
 ```
 
-## Especificações e estados
+## Specifications and states
 
-- Cantos 16 dp; sombra 6 dp; borda 1 dp `GlassHighlightTop.copy(alpha = .72f)`.
-- Padrão: `GlassVeil.copy(alpha = .92f)`; redução: `GlassVeilDense.copy(alpha = 1f)`.
-- A cópia substitui o alpha do token. RGB do fundo: claro `#FBF9F4`, escuro `#1E211C`; borda branca com alpha 0,72 em ambos os temas.
-- `LocalReduceTransparency` tem default `false` e é fornecido pelo consumidor, sem detecção automática de preferência do sistema.
-- O componente não recebe `modifier`; o pai ancora o menu. Estado aberto/fechado pertence ao consumidor; seleção pertence aos itens.
+- Corner radius: 16 dp. Shadow elevation: 6 dp. Border: 1 dp in `GlassHighlightTop.copy(alpha = .72f)`.
+- Default background: `GlassVeil.copy(alpha = .92f)`. Reduced transparency: `GlassVeilDense.copy(alpha = 1f)`.
+- `copy` replaces the token's alpha. Background RGB: light `#FBF9F4`, dark `#1E211C`; the border is white with alpha 0.72 in both themes.
+- `LocalReduceTransparency` defaults to `false` and is supplied by the consumer; it does not automatically detect a system preference.
+- No `modifier` parameter; the parent anchors the menu. The consumer owns open/closed state, and selection belongs to individual items.
 
-## Acessibilidade
+## Accessibility
 
-Use itens Material 3 com rótulos claros e acionador identificável. Feche o menu em `onDismissRequest` e ao concluir a ação. Confira foco, retorno ao acionador, TalkBack, texto ampliado e limites da janela no aplicativo. A implementação delega comportamento de menu ao Material 3; não há resultado de teste de acessibilidade declarado nesta rodada.
+Use Material 3 menu items with clear labels and an identifiable trigger. Close the menu in `onDismissRequest` and when an action completes. Check focus, return to the trigger, TalkBack, enlarged text, and window bounds in the application. Menu behavior is delegated to Material 3; this update does not claim accessibility test results.
 
-[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
+[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
 
 
-## Fonte e validação
+## Source and verification
 
-Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
 
-[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)
+[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)

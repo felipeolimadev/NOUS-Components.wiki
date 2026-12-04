@@ -1,30 +1,30 @@
 # NOUS Components
 
-Biblioteca Android Compose independente, namespace `com.felipeserver.nous.designsystem`. O consumidor mantém estado, rótulos, callbacks, navegação e persistência.
+An independent Android Compose library in the `com.felipeserver.nous.designsystem` namespace. Consumers own state, labels, callbacks, navigation, and persistence.
 
-## Catálogo
+## Component catalog
 
-- [NousToolbarActionGroup](NousToolbarActionGroup): ações e callbacks em superfície compartilhada; implementação atual usa Material 3 e possui limitações de layout documentadas.
-- [NousDropdownMenu](NousDropdownMenu): menu com slot `ColumnScope` e redução de transparência.
-- [NousOptionSurface](NousOptionSurface): opção selecionável, padrão ou compacta.
-- [NousCard](NousCard): superfície de conteúdo com borda e largura disponível.
-- [NousPrimaryButton](NousPrimaryButton): ação primária com slot `RowScope`.
+- [NousToolbarActionGroup](NousToolbarActionGroup): independent actions on a shared surface; the current implementation uses Material 3 and has documented layout limitations.
+- [NousDropdownMenu](NousDropdownMenu): a menu with a `ColumnScope` slot and optional reduced transparency.
+- [NousOptionSurface](NousOptionSurface): a selectable surface with standard and compact variants.
+- [NousCard](NousCard): a bordered content surface that fills the available width.
+- [NousPrimaryButton](NousPrimaryButton): a primary action with a `RowScope` slot.
 
-## Consumo
+## Usage
 
-Use `NousTheme { ... }` para aplicar os tokens claros/escuros. Em um projeto que inclua o módulo, declare `implementation(project(":designsystem"))`; não há coordenadas Maven publicadas verificadas nesta rodada. A biblioteca declara `minSdk = 31`, `compileSdk = 37` e compatibilidade Java 11. `:sample` contém fixtures separados.
+Wrap content in `NousTheme { ... }` to apply light and dark tokens. In a project that includes the module, declare `implementation(project(":designsystem"))`; no published Maven coordinates were verified during this update. The library declares `minSdk = 31`, `compileSdk = 37`, and Java 11 compatibility. The `:sample` module contains separate fixtures.
 
-[Dependências, versões declaradas e licenças](Dependencias-e-Licencas). [Guia de uso existente](Como-usar).
+See [dependencies, declared versions, and licenses](Dependencies-and-Licenses) and the [existing usage guide (Portuguese)](Como-usar).
 
-## Repositório
+## Repository
 
-[NOUS-Components](https://github.com/felipeolimadev/NOUS-Components) · [Código da biblioteca](https://github.com/felipeolimadev/NOUS-Components/tree/main/designsystem).
+[NOUS-Components](https://github.com/felipeolimadev/NOUS-Components) · [Library source](https://github.com/felipeolimadev/NOUS-Components/tree/main/designsystem).
 
-**Estado desta preparação (04/12/2026):** a API GitHub informou `isPrivate: false`. A publicação foi suspensa porque a tarefa exige destino privado. Estas páginas permanecem no clone local da wiki para revisão; nenhuma visibilidade foi alterada.
+**Preparation status (December 4, 2026):** the GitHub API returned `isPrivate: false`. Publication is paused because the task requires a private destination. These pages remain in a local wiki clone for review; repository visibility has not been changed.
 
 
-## Fonte e validação
+## Source and verification
 
-Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
 
-[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)
+[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)

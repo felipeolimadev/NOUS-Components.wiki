@@ -1,15 +1,15 @@
 # NousCard
 
-Superfície sem interação própria para agrupar conteúdo.
+A content surface with no built-in interaction.
 
-## Assinatura pública
+## Public signature
 
 ```kotlin
 @Composable
 fun NousCard(content: @Composable () -> Unit)
 ```
 
-## Exemplo
+## Example
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -25,32 +25,32 @@ fun CardExample() {
     NousTheme {
         NousCard {
             Column(Modifier.padding(16.dp)) {
-                Text("Resumo")
-                Text("Conteúdo demonstrativo")
+                Text("Summary")
+                Text("Sample content")
             }
         }
     }
 }
 ```
 
-## Especificações e estados
+## Specifications and states
 
-- Preenche a largura disponível (`fillMaxWidth`); o pai limita a largura.
-- Fundo `NousColors.Surface`: claro `#FBF9F4`, escuro `#292D26`.
-- Cantos de 18 dp; borda 1 dp `NousColors.Border` (claro `#DFDDD4`, escuro `#484D43`).
-- Sem padding interno prescrito; o consumidor organiza o slot, que não possui `ColumnScope`.
-- Não possui parâmetros `modifier`, `selected`, `enabled` ou callback. Repouso é seu único estado próprio.
-- É opaco; `LocalReduceTransparency` não altera este componente.
+- Fills the available width (`fillMaxWidth`); the parent constrains its width.
+- Background: `NousColors.Surface`, light `#FBF9F4`, dark `#292D26`.
+- Corner radius: 18 dp. Border: 1 dp in `NousColors.Border`, light `#DFDDD4`, dark `#484D43`.
+- No prescribed internal padding. Consumers arrange the content slot, which has no `ColumnScope`.
+- No `modifier`, `selected`, `enabled`, or callback parameters. There is no built-in interactive state.
+- The surface is opaque; `LocalReduceTransparency` does not affect it.
 
-## Acessibilidade
+## Accessibility
 
-O conteúdo fornece texto e semântica. Não atribua ação fictícia ao cartão. Evite altura fixa para acomodar fonte ampliada e teste textos longos nos dois temas. O exemplo usa padding do consumidor; não é um token obrigatório.
+Content supplies text and semantics. Do not assign a misleading action to the card. Avoid fixed heights that clip enlarged text, and test long content in both themes. The example's padding is chosen by the consumer, not a required library token.
 
-[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
+[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
 
 
-## Fonte e validação
+## Source and verification
 
-Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
 
-[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)
+[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)
