@@ -14,14 +14,19 @@ An independent Android Compose library in the `com.felipeserver.nous.designsyste
 
 Wrap content in `NousTheme { ... }` to apply light and dark tokens. In a project that includes the module, declare `implementation(project(":designsystem"))`; no published Maven coordinates were verified during this update. The library declares `minSdk = 31`, `compileSdk = 37`, and Java 11 compatibility. The `:sample` module contains separate fixtures.
 
-See [dependencies, declared versions, and licenses](Dependencies-and-Licenses) and the [existing usage guide (Portuguese)](Como-usar).
+See [dependencies, declared versions, and licenses](Dependencies-and-Licenses) and the [usage guide](Usage-Guide).
+
+## Theme and accessibility
+
+- [NousTheme](NousTheme)
+- [NousColors](NousColors)
+- [LocalReduceTransparency](LocalReduceTransparency)
+
+See [third-party notices](Third-Party-Notices) for redistribution information.
 
 ## Repository
 
 [NOUS-Components](https://github.com/felipeolimadev/NOUS-Components) · [Library source](https://github.com/felipeolimadev/NOUS-Components/tree/main/designsystem).
-
-**Preparation status (December 4, 2026):** the GitHub API returned `isPrivate: false`. Publication is paused because the task requires a private destination. These pages remain in a local wiki clone for review; repository visibility has not been changed.
-
 
 ## Source and verification
 

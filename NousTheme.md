@@ -1,10 +1,10 @@
 # NousTheme
 
-**Pacote:** `com.felipeserver.nous.designsystem`
+**Package:** `com.felipeserver.nous.designsystem`
 
-Instala `MaterialTheme`, `NousColors` e a tipografia editorial. Deve envolver todo consumo da biblioteca.
+Wrap library components in this theme to provide Material 3 colors, the NOUS palette, and editorial typography.
 
-## Assinatura pública
+## Public signature
 
 ```kotlin
 @Composable
@@ -14,16 +14,16 @@ fun NousTheme(
 )
 ```
 
-## Parâmetros
+## Parameters
 
-| Parâmetro | Default | Descrição |
+| Parameter | Default | Description |
 |-----------|---------|-----------|
-| `darkTheme` | `isSystemInDarkTheme()` | Define se o tema escuro está ativo. |
-| `content` | — | Conteúdo composto dentro do tema. |
+| `darkTheme` | `isSystemInDarkTheme()` | Selects the dark palette when true. |
+| `content` | — | Content rendered inside the theme. |
 
-## Mapeamento Material 3
+## Material 3 color roles
 
-| Papel Material | Valor claro | Valor escuro |
+| Material role | Light | Dark |
 |----------------|-------------|--------------|
 | `primary` | `Olive` (`#58664C`) | `Olive` (`#B8C99F`) |
 | `onPrimary` | `Surface` (`#FBF9F4`) | `#252922` |
@@ -36,24 +36,24 @@ fun NousTheme(
 | `onSurfaceVariant` | `Secondary` (`#64675F`) | `Secondary` (`#C1C2B7`) |
 | `outline` | `Border` (`#DFDDD4`) | `Border` (`#484D43`) |
 
-## Tipografia
+## Typography
 
-Títulos editoriais em serifa (`displaySmall`, `headlineLarge`, `headlineMedium`) e controles em tipografia do sistema. Consulte [Design.md](https://github.com/felipeolimadev/NOUS-Components/blob/main/Design.md#tipografia) para a tabela completa.
+Editorial titles use serif type (`displaySmall`, `headlineLarge`, `headlineMedium`) and controls use system typography. See [Design.md](https://github.com/felipeolimadev/NOUS-Components/blob/main/Design.md#tipografia) for the full table.
 
-## Exemplo de uso
+## Example
 
 ```kotlin
 NousTheme(darkTheme = false) {
-    NousPrimaryButton(onClick = { salvar() }) {
-        Text("Salvar")
+    NousPrimaryButton(onClick = { save() }) {
+        Text("Save")
     }
 }
 ```
 
-O consumidor mantém rótulos, estado das telas, encadeamento de callbacks, navegação e persistência.
+The app controls labels, screen state, callbacks, navigation, and persistence.
 
-## Estados recomendados para teste
+## Suggested test cases
 
-- Tema claro e tema escuro.
-- Fonte ampliada (escala de fonte maior).
-- Leitura dos rótulos dos controles por leitor de tela.
+- Light and dark themes.
+- Larger font sizes.
+- Screen reader announcements for control labels.

@@ -1,38 +1,32 @@
 # LocalReduceTransparency
 
-**Pacote:** `com.felipeserver.nous.designsystem`
+**Package:** `com.felipeserver.nous.designsystem`
 
-`CompositionLocal<Boolean>` separado, default `false`, fornecido separadamente pelo consumidor com `CompositionLocalProvider`.
-
-## Assinatura pública
+## Public declaration
 
 ```kotlin
 val LocalReduceTransparency = staticCompositionLocalOf { false }
 ```
 
-## Comportamento
+## Behavior
 
-Quando verdadeiro, o menu `NousDropdownMenu` usa o fundo opaco (`GlassVeilDense.copy(alpha = 1f)`) em vez do fundo translúcido padrão (`GlassVeil.copy(alpha = 0.92f)`).
+[NousDropdownMenu](NousDropdownMenu) reads this preference. By default, the menu uses `GlassVeil.copy(alpha = 0.92f)`. When the value is true, it uses the opaque `GlassVeilDense.copy(alpha = 1f)`. The app owns the preference, its storage, and any engine configuration.
 
-A preferência, sua persistência e a configuração do motor permanecem no consumidor. A biblioteca apenas expõe o `CompositionLocal` e lê seu valor no menu.
-
-## Exemplo de uso
+## Example
 
 ```kotlin
 NousTheme(darkTheme = dark) {
-    CompositionLocalProvider(LocalReduceTransparency provides reduzirTransparencia) {
+    CompositionLocalProvider(LocalReduceTransparency provides reduceTransparency) {
         NousDropdownMenu(
-            expanded = aberto,
-            onDismissRequest = { aberto = false },
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
         ) {
-            // conteúdo do menu
+            // Menu content
         }
     }
 }
 ```
 
-## Estados recomendados para teste
+## Suggested test cases
 
-- `false` (padrão): fundo translúcido do menu.
-- `true` (reduzido): fundo opaco do menu.
-- Nos dois temas (claro e escuro).
+Check the translucent default and the opaque menu in both light and dark themes.
