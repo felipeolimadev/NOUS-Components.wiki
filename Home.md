@@ -1,32 +1,30 @@
-# NOUS Components — Wiki
+# NOUS Components
 
-Biblioteca independente de componentes Jetpack Compose extraída fielmente do `designsystem` do NOUSReadItLater no SHA `be60a63c02a41c203dfbe71cbfd32c662353320f` (branch `liquid-glass`).
+Biblioteca Android Compose independente, namespace `com.felipeserver.nous.designsystem`. O consumidor mantém estado, rótulos, callbacks, navegação e persistência.
 
-Este wiki cataloga cada componente público da biblioteca e explica como usá-lo em outros projetos Android Compose.
+## Catálogo
+
+- [NousToolbarActionGroup](NousToolbarActionGroup): ações e callbacks em superfície compartilhada; implementação atual usa Material 3 e possui limitações de layout documentadas.
+- [NousDropdownMenu](NousDropdownMenu): menu com slot `ColumnScope` e redução de transparência.
+- [NousOptionSurface](NousOptionSurface): opção selecionável, padrão ou compacta.
+- [NousCard](NousCard): superfície de conteúdo com borda e largura disponível.
+- [NousPrimaryButton](NousPrimaryButton): ação primária com slot `RowScope`.
+
+## Consumo
+
+Use `NousTheme { ... }` para aplicar os tokens claros/escuros. Em um projeto que inclua o módulo, declare `implementation(project(":designsystem"))`; não há coordenadas Maven publicadas verificadas nesta rodada. A biblioteca declara `minSdk = 31`, `compileSdk = 37` e compatibilidade Java 11. `:sample` contém fixtures separados.
+
+[Dependências, versões declaradas e licenças](Dependencias-e-Licencas). [Guia de uso existente](Como-usar).
 
 ## Repositório
 
-- Código: [`felipeolimadev/NOUS-Components`](https://github.com/felipeolimadev/NOUS-Components) (privado, branch `main`)
-- Pacote público: `com.felipeserver.nous.designsystem`
-- Módulos: `:designsystem` (biblioteca) e `:sample` (app de demonstração)
+[NOUS-Components](https://github.com/felipeolimadev/NOUS-Components) · [Código da biblioteca](https://github.com/felipeolimadev/NOUS-Components/tree/main/designsystem).
 
-## Componentes catalogados
+**Estado desta preparação (04/12/2026):** a API GitHub informou `isPrivate: false`. A publicação foi suspensa porque a tarefa exige destino privado. Estas páginas permanecem no clone local da wiki para revisão; nenhuma visibilidade foi alterada.
 
-| Componente | Página | Descrição resumida |
-|------------|--------|--------------------|
-| `NousTheme` | [NousTheme](NousTheme.md) | Instala MaterialTheme, NousColors e tipografia editorial. |
-| `NousColors` | [NousColors](NousColors.md) | Tokens de cor da paleta ativa via CompositionLocal. |
-| `LocalReduceTransparency` | [LocalReduceTransparency](LocalReduceTransparency.md) | Preferência de redução de transparência do menu. |
-| `NousDropdownMenu` | [NousDropdownMenu](NousDropdownMenu.md) | Menu suspenso da primitiva Material 3 `DropdownMenu`. |
-| `NousOptionSurface` | [NousOptionSurface](NousOptionSurface.md) | Superfície de opção selecionável (padrão e compacta). |
-| `NousCard` | [NousCard](NousCard.md) | Card de largura máxima com cantos arredondados. |
-| `NousPrimaryButton` | [NousPrimaryButton](NousPrimaryButton.md) | Botão primário da primitiva Material 3 `Button`. |
-| `NousToolbarActionGroup` | [NousToolbarActionGroup](NousToolbarActionGroup.md) | Grupo de ações em cápsula horizontal de vidro com superfície óptica compartilhada (Material 3 + Glimismo opcional). |
 
-## Como consumir
+## Fonte e validação
 
-Adicione `:designsystem` como dependência de projeto no módulo consumidor e envolva o consumo em `NousTheme`. Veja exemplos em cada página do componente e em [Como usar](Como-usar.md).
+Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
 
-## Regras de manutenção
-
-Sempre que um componente for adicionado, alterado ou removido em `:designsystem`, atualize este wiki, o `README.md` e o `AGENTS.md`, conforme descrito no [AGENTS.md](https://github.com/felipeolimadev/NOUS-Components/blob/main/AGENTS.md#cadastro-e-documenta%C3%A7%C3%A3o-de-componentes).
+[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)

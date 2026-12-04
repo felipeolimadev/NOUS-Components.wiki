@@ -1,8 +1,6 @@
 # NousPrimaryButton
 
-**Pacote:** `com.felipeserver.nous.designsystem`
-
-Wrapper da primitiva Material 3 `Button`. Encaminha `onClick`, `modifier`, `enabled` e slot `RowScope` diretamente.
+Botão Material 3 com a cor primária NOUS.
 
 ## Assinatura pública
 
@@ -16,52 +14,43 @@ fun NousPrimaryButton(
 )
 ```
 
-## Parâmetros
+`RowScope` pertence a `androidx.compose.foundation.layout`.
 
-| Parâmetro | Tipo | Default | Descrição |
-|-----------|------|---------|-----------|
-| `onClick` | `() -> Unit` | — | Callback de clique, encaminhado à primitiva Material 3. |
-| `modifier` | `Modifier` | `Modifier` | Modificador encaminhado ao botão. |
-| `enabled` | `Boolean` | `true` | Se o botão está habilitado. |
-| `content` | `@Composable RowScope.() -> Unit` | — | Conteúdo do botão (texto, ícone, indicador de progresso). |
-
-## Especificação visual
-
-| Detalhe | Valor |
-|---------|-------|
-| Primitiva | Material 3 `Button` |
-| Fundo habilitado | `NousColors.Olive` |
-| Conteúdo habilitado | `MaterialTheme.colorScheme.onPrimary` |
-| Cores desabilitadas | Conforme Material 3 efetivamente resolvido |
-| Habilitado por padrão | Sim |
-
-`ButtonDefaults.buttonColors` personaliza fundo `NousColors.Olive` e conteúdo `MaterialTheme.colorScheme.onPrimary`. Cores desabilitadas, cantos, feedback e espaçamento internos seguem o Material 3 efetivamente resolvido pela versão da base.
-
-## Exemplo de uso
+## Exemplo
 
 ```kotlin
-NousPrimaryButton(
-    onClick = { salvar() },
-    enabled = formularioValido,
-) {
-    Text("Salvar")
-}
+import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
+import com.felipeserver.nous.designsystem.*
 
-// Com ícone
-NousPrimaryButton(
-    onClick = { adicionar() },
-) {
-    Icon(imageVector = Icons.Default.Add, contentDescription = "Adicionar")
-    Text("Adicionar item")
+@Composable
+fun PrimaryButtonExample(onConfirm: () -> Unit) {
+    NousTheme {
+        NousPrimaryButton(onClick = onConfirm, enabled = true) {
+            Text("Confirmar")
+        }
+    }
 }
 ```
 
-O consumidor fornece texto, ícone ou indicador de progresso e liga o estado `enabled` à validade ou ao processamento. O callback é encaminhado somente quando habilitado.
+## Especificações e estados
 
-## Estados recomendados para teste
+- Container habilitado: `NousColors.Olive` (claro `#58664C`, escuro `#B8C99F`).
+- Conteúdo: `MaterialTheme.colorScheme.onPrimary`; sob `NousTheme`, claro `#FBF9F4`, escuro `#252922`.
+- Forma, padding, elevação e cores desabilitadas seguem os defaults de `Button` / `ButtonDefaults` da versão Material 3 resolvida; não são valores fixados por este wrapper.
+- `enabled = false` impede o callback via Material 3. O consumidor mantém estado e lógica.
+- Sem seleção própria ou loading embutido; o slot `RowScope` aceita texto, ícone ou indicador.
+- Opaco; não consulta redução de transparência.
 
-- Habilitado / desabilitado.
-- Slot com texto.
-- Composição com ícone e/ou indicador.
-- Callback encaminhado somente quando habilitado.
-- `onPrimary` nos dois temas (claro e escuro).
+## Acessibilidade
+
+O botão herda papel e semântica de habilitação do Material 3. Use texto de ação específico, evite descrição duplicada em ícones decorativos e confira alvos de toque após modificadores do consumidor. Teste habilitado/desabilitado, fonte ampliada e ambos os temas; não fixe altura que corte o rótulo.
+
+[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/CaptureUiComponents.kt)
+
+
+## Fonte e validação
+
+Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+
+[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)

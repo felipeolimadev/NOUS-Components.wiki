@@ -1,8 +1,6 @@
 # NousOptionSurface
 
-**Pacote:** `com.felipeserver.nous.designsystem`
-
-Wrapper de `Surface` clicável. Acrescenta semântica `selected` ao `modifier` recebido.
+Superfície clicável de opção com estado de seleção controlado pelo consumidor.
 
 ## Assinatura pública
 
@@ -17,58 +15,48 @@ fun NousOptionSurface(
 )
 ```
 
-## Parâmetros
-
-| Parâmetro | Tipo | Default | Descrição |
-|-----------|------|---------|-----------|
-| `selected` | `Boolean` | — | Indica se a opção está selecionada. |
-| `onClick` | `() -> Unit` | — | Callback de clique, acionado pelo consumidor. |
-| `modifier` | `Modifier` | `Modifier` | Modificador encaminhado à superfície, com semântica `selected` acrescida. |
-| `compact` | `Boolean` | `false` | Variante compacta (cantos menores). |
-| `content` | `@Composable () -> Unit` | — | Conteúdo da opção (texto, ícone, etc.). |
-
-## Especificação visual
-
-| Detalhe | Padrão | Compacta |
-|---------|--------|----------|
-| Primitiva | `Surface` clicável | `Surface` clicável |
-| Cantos | 12 dp | 10 dp |
-| Borda repouso | 1 dp, `Border` | 1 dp, `Border` |
-| Borda selecionada | 1,25 dp, `Olive` (somente padrão) | 1 dp, `Olive` |
-| Fundo repouso | `Canvas` | `Canvas` |
-| Fundo selecionado | `OliveSoft` | `OliveSoft` |
-
-A borda de 1,25 dp só aparece quando selecionada **e** não compacta. Todos os outros cruzamentos têm borda de 1 dp.
-
-## Exemplo de uso
+## Exemplo
 
 ```kotlin
-var selecionada by remember { mutableIntStateOf(0) }
+import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
+import com.felipeserver.nous.designsystem.*
+import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
-Row {
-    NousOptionSurface(
-        selected = selecionada == 0,
-        onClick = { selecionada = 0 },
-        compact = false,
-    ) {
-        Text("Padrão", Modifier.padding(12.dp))
-    }
-    NousOptionSurface(
-        selected = selecionada == 1,
-        onClick = { selecionada = 1 },
-        compact = true,
-    ) {
-        Text("Compacta", Modifier.padding(12.dp))
+@Composable
+fun OptionExample() {
+    var selected by remember { mutableStateOf(false) }
+    NousTheme {
+        NousOptionSurface(
+            selected = selected,
+            onClick = { selected = !selected },
+        ) {
+            Text("Opção demonstrativa", Modifier.padding(16.dp))
+        }
     }
 }
 ```
 
-O slot é `@Composable () -> Unit`. Chamador escolhe largura, altura, padding, alinhamento e rótulo. O consumidor mantém a seleção e a exclusividade quando necessário.
+## Especificações e estados
 
-## Estados recomendados para teste
+- Cantos 12 dp; `compact = true` usa 10 dp.
+- Repouso: `Canvas` (claro `#F4F1E9`, escuro `#20231E`) e borda `Border` (claro `#DFDDD4`, escuro `#484D43`) de 1 dp.
+- Selecionado: `OliveSoft` (claro `#E4E8DB`, escuro `#3B4634`) e borda `Olive` (claro `#58664C`, escuro `#B8C99F`). A borda tem 1,25 dp no padrão e 1 dp no compacto.
+- Sem padding interno próprio; sem parâmetro `enabled`. O slot não possui escopo de layout.
+- Opaco; não consulta `LocalReduceTransparency`.
 
-- Selecionada / não selecionada.
-- Padrão / compacta.
-- Nos dois temas (claro e escuro).
-- Largura estreita e fonte ampliada.
-- Semântica `selected` anunciada por leitor de tela.
+## Acessibilidade
+
+Define explicitamente a propriedade semântica `selected`; clique vem da `Surface` Material 3. Forneça um rótulo textual claro e confira o anúncio de seleção com TalkBack. O compacto altera os cantos, não deve justificar reduzir o alvo de toque. Valide fonte ampliada, seleção/repouso e ambos os temas no layout consumidor.
+
+[Fonte Kotlin](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
+
+
+## Fonte e validação
+
+Documentação conferida no código de `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Exemplos revisados estaticamente; não foi executado build nem teste visual nesta rodada exclusivamente documental.
+
+[Índice](Home) · [Dependências e licenças](Dependencias-e-Licencas)
