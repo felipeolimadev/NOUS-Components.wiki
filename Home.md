@@ -4,8 +4,8 @@ An independent Android Compose library in the `com.felipeserver.nous.designsyste
 
 ## Component catalog
 
-- [NousToolbarActionGroup](NousToolbarActionGroup): independent actions on a shared surface; the current implementation uses Material 3 and has documented layout limitations.
-- [NousDropdownMenu](NousDropdownMenu): a menu with a `ColumnScope` slot and optional reduced transparency.
+- [NousToolbarActionGroup](NousToolbarActionGroup): independent actions on one shared frosted capsule.
+- [NousDropdownMenu](NousDropdownMenu): a themed frosted menu with a `ColumnScope` slot.
 - [NousOptionSurface](NousOptionSurface): a selectable surface with standard and compact variants.
 - [NousCard](NousCard): a bordered content surface that fills the available width.
 - [NousPrimaryButton](NousPrimaryButton): a primary action with a `RowScope` slot.
@@ -18,6 +18,7 @@ See [dependencies, declared versions, and licenses](Dependencies-and-Licenses) a
 
 ## Theme and accessibility
 
+- [Glass surfaces](Glass-Surfaces)
 - [NousTheme](NousTheme)
 - [NousColors](NousColors)
 - [LocalReduceTransparency](LocalReduceTransparency)
@@ -30,6 +31,6 @@ See [third-party notices](Third-Party-Notices) for redistribution information.
 
 ## Source and verification
 
-Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
+See the Kotlin signatures and the [sample fixtures](https://github.com/felipeolimadev/NOUS-Components/tree/main/sample) for this catalog.
 
-[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)
+[Index](Home) ? [Glass surfaces](Glass-Surfaces)

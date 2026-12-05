@@ -57,3 +57,7 @@ The app controls labels, screen state, callbacks, navigation, and persistence.
 - Light and dark themes.
 - Larger font sizes.
 - Screen reader announcements for control labels.
+
+## Glass settings
+
+The `NousTheme` overload accepts `glass: NousGlassStyle` before `content` to customize the preset for its subtree. See [Glass surfaces](Glass-Surfaces).

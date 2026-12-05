@@ -50,21 +50,20 @@ fun MenuExample() {
 
 ## Specifications and states
 
-- Corner radius: 16 dp. Shadow elevation: 6 dp. Border: 1 dp in `GlassHighlightTop.copy(alpha = .72f)`.
-- Default background: `GlassVeil.copy(alpha = .92f)`. Reduced transparency: `GlassVeilDense.copy(alpha = 1f)`.
-- `copy` replaces the token's alpha. Background RGB: light `#FBF9F4`, dark `#1E211C`; the border is white with alpha 0.72 in both themes.
-- `LocalReduceTransparency` defaults to `false` and is supplied by the consumer; it does not automatically detect a system preference.
-- No `modifier` parameter; the parent anchors the menu. The consumer owns open/closed state, and selection belongs to individual items.
+- 16 dp corners, a 6 dp shadow, and a 1 dp tonal border.
+- Within `NousGlassHost`, the backdrop is blurred with diffusion 0.50, a 96% veil, and zero refraction. The light veil is paper white and the dark veil is grey-green.
+- Android 12, missing backdrop, and reduced transparency use opaque `Muted` with `Ink` text.
+- Highlight selected items with `OliveSoft` and an `Olive` checkmark. The app owns the selected state.
+- The overload accepts `glass: NousGlassOverride` immediately before `content`. The parent anchors the Material popup. See [Glass surfaces](Glass-Surfaces) for a public API example.
 
 ## Accessibility
 
 Use Material 3 menu items with clear labels and an identifiable trigger. Close the menu in `onDismissRequest` and when an action completes. Check focus, return to the trigger, TalkBack, enlarged text, and window bounds in the application. Menu behavior is delegated to Material 3; this update does not claim accessibility test results.
 
-[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
 
 
 ## Source and verification
 
-Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
+See the Kotlin signatures and the [sample fixtures](https://github.com/felipeolimadev/NOUS-Components/tree/main/sample) for this catalog.
 
-[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)
+[Index](Home) ? [Glass surfaces](Glass-Surfaces)

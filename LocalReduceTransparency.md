@@ -10,7 +10,7 @@ val LocalReduceTransparency = staticCompositionLocalOf { false }
 
 ## Behavior
 
-[NousDropdownMenu](NousDropdownMenu) reads this preference. By default, the menu uses `GlassVeil.copy(alpha = 0.92f)`. When the value is true, it uses the opaque `GlassVeilDense.copy(alpha = 1f)`. The app owns the preference, its storage, and any engine configuration.
+This consumer preference takes precedence over every [glass setting](Glass-Surfaces). When enabled, glass surfaces are opaque and skip backdrop sampling, blur, and refraction. The app owns preference storage.
 
 ## Example
 

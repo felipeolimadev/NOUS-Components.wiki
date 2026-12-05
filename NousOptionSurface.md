@@ -52,11 +52,15 @@ fun OptionExample() {
 
 The component explicitly sets the `selected` semantic property; clicking is provided by Material 3 `Surface`. Supply a clear text label and check selection announcements with TalkBack. Compact mode changes the corners and should not justify a smaller touch target. Test enlarged text, both selection states, and both themes in the consuming layout.
 
-[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
+[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/main/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousSurfaces.kt)
 
+
+## Glass settings
+
+This component is opaque by default. Pass `glass = NousGlassOverride(enabled = true)` before the content slot to opt in. Without a backdrop or with reduced transparency, it uses its opaque appearance. See [Glass surfaces](Glass-Surfaces).
 
 ## Source and verification
 
-Checked against `main`, commit `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`. Examples were reviewed statically; no build or visual test was run during this documentation-only update.
+See the linked Kotlin implementation and the [sample fixtures](https://github.com/felipeolimadev/NOUS-Components/tree/main/sample).
 
-[Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses)
+[Index](Home) ? [Glass surfaces](Glass-Surfaces)

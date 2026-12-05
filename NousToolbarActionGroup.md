@@ -1,6 +1,6 @@
 # NousToolbarActionGroup
 
-Groups independent actions on a shared Material 3 surface. The current API declares an optical engine but does not use it: this commit does not render the component with Glasmio.
+Groups independent actions on a continuous frosted capsule. The Material 3 surface supplies the opaque alternative.
 
 ## Actual public signature
 
@@ -80,7 +80,7 @@ For an icon without text, supply the action's `contentDescription` and avoid rep
 - The `Row` and each action use `fillMaxSize` with wrapping modifiers; there is no `weight`, per-action minimum size, or fixed height. The example's dimensions are not library defaults.
 - Empty lists have no special handling: the outer surface can remain clickable. Avoid emitting a group with no actions.
 - `LocalReduceTransparency` is not read. The current fallback is opaque and remains unchanged by that preference.
-- List order determines placement in the `Row`; layout direction comes from Compose. The `layoutDirection` variable is read but is not used in custom logic. RTL, enlarged text, and groups of 1–4 actions still need verification in the consuming application.
+- List order determines placement in the `Row`; layout direction comes from Compose. RTL, enlarged text, and groups of 1–4 actions still need verification in the consuming application.
 
 ## Accessibility and known limitations
 
@@ -90,12 +90,12 @@ Consumers should provide distinct names, accommodate enlarged text, and check Ta
 
 ## Fallback and Glasmio integration
 
-`NousToolbarOpticalEngine.Fallback` is the only declared implementation. `LocalNousToolbarOpticalEngine` exists and can supply this object, but the function body ignores `opticalEngine`. The interface is `sealed`: a consuming application cannot implement a subtype outside the module/package permitted by Kotlin. There is currently no working public integration recipe for injecting Glasmio.
+Within `NousGlassHost`, the capsule uses a 92% veil, 0.50 diffusion, and 0.15 refraction with a 1 dp tonal border. The selected action uses `OliveSoft`. The overload with `glass: NousGlassOverride` replaces individual settings for the group. The older `opticalEngine` argument remains accepted for compatibility.
 
-Gradle declares `implementation("io.github.neoruaa.glasmio:glasmio-core:0.1.4")`, but this component does not call Glasmio. Backdrop sampling, refraction, diffusion, and optical highlights are documented intentions, not available behavior. Integration requires implementing the engine inside the library and connecting it to rendering, with verified fallback and accessibility behavior; this is outside the scope of this wiki update.
+Android 12, missing backdrop, or reduced transparency use the opaque surface. See [Glass surfaces](Glass-Surfaces).
 
 ## Source and verification
 
-[Kotlin source](https://github.com/felipeolimadev/NOUS-Components/blob/555c53df9a04cbaf9f250e7bacc81fa2ed646d6a/designsystem/src/main/java/com/felipeserver/nous/designsystem/NousToolbarActionGroup.kt). `main`: `555c53df9a04cbaf9f250e7bacc81fa2ed646d6a`.
+See the Kotlin signatures and the [sample fixtures](https://github.com/felipeolimadev/NOUS-Components/tree/main/sample) for this catalog.
 
-The example was checked statically against the signature; no build or preview was run during this documentation update. [Index](Home) · [Dependencies and licenses](Dependencies-and-Licenses).
+[Index](Home) ? [Glass surfaces](Glass-Surfaces)

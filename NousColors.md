@@ -22,8 +22,8 @@ Colors are hexadecimal RGB values. A slash indicates the alpha value.
 | `Border` | `#DFDDD4` | `#484D43` | Neutral borders and outline |
 | `Offline` | `#536B53` | `#B5CBAF` | Offline status foreground |
 | `OfflineSoft` | `#E5EBE1` | `#354238` | Offline status background |
-| `GlassVeil` | `#FBF9F4` / 0.68 | `#1E211C` / 0.58 | Standard veil (menu overrides alpha) |
-| `GlassVeilDense` | `#FBF9F4` / 0.88 | `#1E211C` / 0.80 | Dense veil (opaque menu overrides alpha) |
+| `GlassVeil` | `#FBF9F4` / 0.68 | `#32372F` / 0.58 | Standard veil (menu overrides alpha) |
+| `GlassVeilDense` | `#FBF9F4` / 0.88 | `#32372F` / 0.80 | Dense veil (opaque menu overrides alpha) |
 | `GlassHighlightTop` | `#FFFFFF` / 0.88 | `#FFFFFF` / 0.22 | Top highlight (menu border overrides alpha) |
 | `GlassHighlightBottom` | `#DFDDD4` / 0.78 | `#484D43` / 0.78 | Bottom highlight |
 | `GlassInnerTop` | `#FFFFFF` / 0.45 | `#FFFFFF` / 0.10 | Top inner highlight |
@@ -42,3 +42,5 @@ NousTheme(darkTheme = dark) {
 ```
 
 Use getters such as `NousColors.Olive` within a composable. The Kotlin definitions are authoritative. Check resolved dependencies after changing the Compose BOM or Material 3.
+
+See [Glass surfaces](Glass-Surfaces) for the role-specific veil opacity.
