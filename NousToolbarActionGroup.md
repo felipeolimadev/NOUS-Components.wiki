@@ -84,9 +84,13 @@ For an icon without text, supply the action's `contentDescription` and avoid rep
 
 ## Accessibility and known limitations
 
-Each action uses `clickable` and a semantic description (an empty string when absent). The outer group also registers a no-op click with a default label, which may create a redundant accessible target. Selection is visual only: there is no `selected` semantic property, so selection announcements are not guaranteed. Disabled appearance depends on the content slot because the wrapper does not reduce alpha.
+Each action owns its click target and an optional semantic description. Hardware focus draws a 2 dp Olive outline around the focused action. The group description identifies the container without adding a second click action.
 
-Consumers should provide distinct names, accommodate enlarged text, and check TalkBack, focus, actual touch targets, and contrast in both themes. A 48 dp outer size does not guarantee 48 dp per list item. These issues require a separate code change and were not fixed by this documentation update.
+Provide distinct action names and enough width for each 48 dp target. Check TalkBack, enlarged text, and contrast in the consuming application.
+
+## Over scrolling content
+
+Draw the scrolling content in the `background` slot of `NousGlassHost` and place the toolbar in `content`. The toolbar draws its capsule, tonal border, glass or opaque surface, and each action's keyboard focus outline. Use a layout modifier for alignment and sizing. See the [two-bar example](NousFloatingNavigationBar).
 
 ## Fallback and Glasmio integration
 

@@ -4,6 +4,7 @@ An independent Android Compose library in the `com.felipeserver.nous.designsyste
 
 ## Component catalog
 
+- [NousFloatingNavigationBar](NousFloatingNavigationBar): floating tabs and expanding search over scrolling content.
 - [NousToolbarActionGroup](NousToolbarActionGroup): independent actions on one shared frosted capsule.
 - [NousDropdownMenu](NousDropdownMenu): a themed frosted menu with a `ColumnScope` slot.
 - [NousOptionSurface](NousOptionSurface): a selectable surface with standard and compact variants.
